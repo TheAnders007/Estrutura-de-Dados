@@ -4,6 +4,7 @@ from mediap.models import Track
 from mediap.player import MediaPlayer
 from mediap.cli import Cli
 from mediap.bst import TrackBST
+from mediap.graph import TransitionGraph
 
 class TestePlaylist(unittest.TestCase):
     
@@ -282,6 +283,7 @@ class TesteArvore(unittest.TestCase):
         node_blue = tree1.insert(self.track3)
         tree1.insert(self.track4)
         
+        self.assertEqual(tree1.find_prefixo("B")[0].key, ('blue', 3))
         self.assertEqual(len(tree1), 5)
         self.assertEqual(tree1.height(), 3)
         
@@ -305,7 +307,31 @@ class TesteArvore(unittest.TestCase):
         tree1.remove(self.track0)
         
         self.assertEqual(tree1._root.key, ('praga', 2))
+
+class TesteGrafo(unittest.TestCase):
+    def test_graph(self):
+        grafo = TransitionGraph()
+    
+        grafo.add_transition(1, 3)
+        grafo.add_transition(1, 3)
         
+        self.assertEqual(grafo.neighbors(2), [])
+        self.assertEqual(grafo.neighbors(1), [(3, 2)])
+        
+        grafo.add_transition(1, 2)
+        grafo.add_transition(2, 4)
+        grafo.add_transition(2, 5)
+        grafo.add_transition(2, 5)
+        
+        self.assertEqual(grafo.bfs(1, 5), [1, 3, 2, 5, 4])
+        
+        grafo.add_transition(3, 6)
+        self.assertEqual(grafo.dfs(1), [1, 3, 6, 2, 5, 4])
+        
+        
+    
+   
+    
         
 if __name__ == '__main__':
     unittest.main()

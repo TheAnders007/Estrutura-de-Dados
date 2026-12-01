@@ -6,6 +6,7 @@ from .doubly_linked_list import DoublyLinkedList
 from collections import deque
 from queue import PriorityQueue
 from .bst import TrackBST
+from .graph import TransitionGraph
 
 def convert_track_duration(duration: int):
     minutes = duration // 60
@@ -23,6 +24,7 @@ class MediaPlayer:
         self.current_track = None
         self.library = {}
         self.library_tree = TrackBST()
+        self.graph = TransitionGraph()
         self.playlist = None
         self.up_next = deque()
         self.history = deque(maxlen=20)
@@ -66,12 +68,12 @@ class MediaPlayer:
         for count, track in enumerate(tracks, start=1):
             print(f"{count}. [{track.id}] {track.title} - {track.artist} ({convert_track_duration(track.duration)})") 
             
-    def new_playlist(self, playlist_name):
+    def new_playlist(self, playlist_name, msg=''):
         if not playlist_name.strip():
             return
         
         self.playlist = self.Playlist(playlist_name)
-        print(f"Playlist '{self.playlist.name}' criada.")
+        print(f"Playlist '{self.playlist.name}' criada. {msg}")
                
     def playlist_add(self, track_id):
         if self.playlist is None:
@@ -132,6 +134,7 @@ class MediaPlayer:
             
     def next(self):
         if len(self.up_next) > 0:
+            if (self.current_track): self.graph.add_transition(self.current_track.id, self.up_next[0].id)
             current_track = self.up_next.popleft()
             self.current_track = current_track
             
@@ -146,6 +149,7 @@ class MediaPlayer:
         
         current_track = self.playlist.play_next()
         if current_track:
+            if(self.current_track): self.graph.add_transition(self.current_track.id, current_track.id) 
             self.current_track = current_track
             print(f">>> Tocando: \"{current_track.title}\" - {current_track.artist} ({convert_track_duration(current_track.duration)})")
             self.history_add(current_track)
@@ -160,6 +164,7 @@ class MediaPlayer:
         
         current_track = self.playlist.play_prev()
         if current_track:
+            if(self.current_track): self.graph.add_transition(self.current_track.id, current_track.id) 
             self.current_track = current_track
             print(f">>> Tocando: \"{current_track.title}\" - {current_track.artist} ({convert_track_duration(current_track.duration)})")
             self.history_add(current_track)
@@ -248,6 +253,84 @@ class MediaPlayer:
             faixaMap = self.library[node.key[1]]
             print(f"{faixaMap.id}. {faixaMap.title} - {faixaMap.artist} ({convert_track_duration(faixaMap.duration)})")
     
+    def graph_seed(self):
+        if not self.playlist or len(self.playlist) < 2:
+            print("A playlist deve ter no mínimo duas faixas para gerar as transições")
+            return 
+        
+        tracks_ids = [track.id for track in self.playlist]
+        
+        for index in range(len(tracks_ids) - 1):
+            self.graph.add_transition(tracks_ids[index], tracks_ids[index + 1])
+            
+        print(f"Grafo foi semeado com {len(tracks_ids) - 1} transições.")
+        
+    def graph_show(self, track_id):
+        saidas = self.graph.neighbors(track_id)
+        
+        if not saidas:
+            print(f"Nenhuma transição foi encontrada saindo da faixa {self.library[track_id].title}.")
+            return
+        
+        print(f"Transições a partir de {self.library[track_id].title}:")
+        for destino_id, peso in saidas:
+            track = self.library[destino_id]
+            print(f" -> {track.title} - {track.artist} (peso {peso})")
+            
+    def radio(self, track_id, n):
+        playlist_radio = self.graph.bfs(track_id, n)
+        
+        if not playlist_radio:
+            print("Não existem transições a partir da faixa indicada. Nenhuma nova playlist foi criada.")
+            return
+        
+        self.new_playlist(f"radio-{track_id}")
+        
+        if(len(playlist_radio) < n): 
+            print("Por falta de faixas alcançáveis, a playlist ficou menor que o valor solicitado.")
+        
+        for id in playlist_radio:
+            self.playlist_add(id)
+            
+    def explore(self, track_id):
+        dfs_lista = self.graph.dfs(track_id)
+        
+        print(f"Faixas alcançáveis a partir de {self.library[track_id].title} por busca em profundidade:")
+        for id in dfs_lista:
+            track = self.library[id]
+            print(f" -> {track.title} - {track.artist}")
+            
+    def bridge(self, track_id_1, track_id_2):
+        caminho, custo = self.graph.shortest_path(track_id_1, track_id_2)
+        
+        if not caminho:
+            print(f"Não há caminho entre {self.library[track_id_1].title} e {self.library[track_id_2].title}")
+            return
+        
+        self.new_playlist(f"ponte-{track_id_1}-{track_id_2}", f"(custo: {custo})")
+        
+        for i, id in enumerate(caminho):
+            self.playlist_add(id)
+            if i < len(caminho) - 1:
+                print(self.library[id].title, end=" -> ")
+            else:
+                print(self.library[id].title)   
+                
+    def scenes(self):
+        if not self.library:
+            print("Não é possível gerar cenas pois a biblioteca de faixas está vazia.")
+            
+        artist_components = self.graph.artists_components(self.library)
+        
+        for i, group in enumerate(artist_components, start=1):
+            print(f"{i}. ", end="")
+            for j, artist in enumerate(group):
+                if j < len(group) - 1:
+                    print(artist, end=", ")
+                else:
+                    print(artist)
+                
+        
     def save(self, filepath):
         library_data = [track.para_dicionario() for track in self.library.values()]
         playlist_ids = []
@@ -320,5 +403,4 @@ class MediaPlayer:
             print(f"Erro: o arquivo {filepath} não foi encontrado.")
         except Exception as e:
             print(f"Erro ao carregar o estado: {e}.")
-        
-            
+    

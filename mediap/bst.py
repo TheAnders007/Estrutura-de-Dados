@@ -240,5 +240,3 @@ class TrackBST:
             return -1
         # O máximo entre a altura da subárvore da esquerda e da direita
         return 1 + max(self.__height_helper(node.left), self.__height_helper(node.right))
-        
-    

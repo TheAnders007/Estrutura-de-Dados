@@ -77,7 +77,10 @@ class Cli:
                         hi = parts[3]
                         self.player.range_library(lo, hi)
                 elif subcommand == "stats":
-                    print(f"Nós: {len(self.player.library_tree)} | Altura: {self.player.library_tree.height()} | Altura mínima possível: {math.floor(math.log2(len(self.player.library_tree)))}")
+                    if self.player.library_tree:
+                        print(f"Nós: {len(self.player.library_tree)} | Altura: {self.player.library_tree.height()} | Altura mínima possível: {math.floor(math.log2(len(self.player.library_tree)))}")
+                    else:
+                        print("Carregue uma biblioteca de faixas para mostrar os dados.")
                 else:
                     print("Comando incorreto. Use library <load 'arquivo' | list | find | range | stats>")
                     
@@ -115,6 +118,24 @@ class Cli:
                     
                 else:
                     print("Comando incorreto. Use playlist <new | add | remove | show>")
+            
+            elif command == "graph":
+                if len(parts) < 2:
+                    print("Comando incompleto. Use graph seed ou graph show 'track_id'")
+                    return True
+                
+                subcommand = parts[1]
+                if subcommand == "seed":
+                    self.player.graph_seed()
+                
+                elif subcommand == "show":
+                    if len(parts) == 2:   
+                        print("É necessário informar o id da faixa")
+                    elif not parts[2].isdigit():
+                        print("O id da faixa precisa ser um número inteiro.")
+                    else:
+                        self.player.graph_show(int(parts[2]))
+                    
                     
             elif command == "play":
                 self.player.play()
@@ -158,6 +179,35 @@ class Cli:
                     print("Comando incompleto. Utilize 'load <arquivo>'.")
                 else:
                     self.player.load(parts[1])
+                    
+            elif command == "radio":
+                if len(parts) < 3:
+                    print("É necessário informar o id de uma faixa e a quantidade de faixas.")
+                elif not parts[1].isdigit():
+                    print("O id da faixa precisa ser um número inteiro.")
+                elif not parts[2].isdigit():
+                    print("A quantidade de faixas precisa ser um número inteiro.")
+                else:
+                    self.player.radio(int(parts[1]), int(parts[2]))
+                    
+            elif command == "explore":
+                if len(parts) == 1:
+                    print("É necessário informar o id da faixa que indicará o ponto de partida da busca.")
+                elif not parts[1].isdigit():
+                    print("O id da faixa precisa ser um número inteiro.")
+                else:
+                    self.player.explore(int(parts[1]))
+                    
+            elif command == "bridge":
+                if len(parts) < 3:
+                    print("É necessário informar os ids de duas faixas.")
+                elif not parts[1].isdigit() or not parts[2].isdigit():
+                    print("Os ids das faixas precisam ser números inteiros.")
+                else:
+                    self.player.bridge(int(parts[1]), int(parts[2]))
+                    
+            elif command == "scenes":
+                self.player.scenes()
                     
             else:
                 print("Comando não reconhecido. Use 'help' para saber os comandos do MediaPlayer.")

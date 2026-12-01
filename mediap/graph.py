@@ -1,3 +1,5 @@
+import heapq
+
 class Vertex:
     def __init__(self, value):
         self.value = value
@@ -68,10 +70,7 @@ class TransitionGraph:
         else:
             return []
         
-    def bfs(self, origem, n):
-        if origem not in self._saidas:
-            return []
-        
+    def bfs(self, origem, n): 
         level = [origem]
         discovered = {origem: None}
         ordem = []
@@ -80,6 +79,7 @@ class TransitionGraph:
             next_level = []
             for u in level:
                 ordem.append(u)
+                if len(ordem) >= n: return ordem
                 
                 vizinhos = self.neighbors(u)  
                 
@@ -91,7 +91,7 @@ class TransitionGraph:
                         id_i, peso_i = vizinhos[i]
                         id_j, peso_j = vizinhos[j]
                         
-                        if(peso_j > peso_i or (peso_j == peso_i and id_j > id_i)):
+                        if(peso_j > peso_i or (peso_j == peso_i and id_j < id_i)):
                             vizinhos[i], vizinhos[j] = vizinhos[j], vizinhos[i]      
                 
                 for v, _ in vizinhos:
@@ -103,4 +103,114 @@ class TransitionGraph:
             
         return ordem
     
+    def dfs(self, origem):
+        if origem not in self._saidas:
+            return []
+        
+        visited = {}
+        ordem = []
+        self.dfs_visit(origem, visited, ordem)
+        return ordem
     
+    def dfs_visit(self, origem, visited, ordem):
+        visited[origem] = True
+        ordem.append(origem) 
+        
+        vizinhos = self.neighbors(origem)
+        
+        for i in range (len(vizinhos)):
+            for j in range(i + 1, len(vizinhos)):
+                id_i, peso_i = vizinhos[i]
+                id_j, peso_j = vizinhos[j]
+                
+                if(peso_j > peso_i or (peso_j == peso_i and id_j < id_i)):
+                    vizinhos[i], vizinhos[j] = vizinhos[j], vizinhos[i] 
+                
+        for v, _ in vizinhos:
+            if v not in visited:
+                self.dfs_visit(v, visited, ordem)
+                
+    def shortest_path(self, origem, destino):
+        if origem not in self._vertices or destino not in self._vertices:
+            return [], float('inf')
+        
+        # Inicializa o dicionário de distâncias com infinito para todos os vértices
+        distances = {v: float('inf') for v in self._vertices}
+        # Inicializa o dicionário de predecessores (arestas anteriores) como None
+        predecessors = {v: None for v in self._vertices}
+        # Define a distância da origem como zero
+        distances[origem] = 0
+        
+        heap = [(0, origem)]
+        
+        while heap:
+            current_dist, curr = heapq.heappop(heap)
+            
+            if (current_dist > distances[curr]):
+                continue
+            
+            for v, peso in self.neighbors(curr):
+                alt = distances[curr] + (1/peso)
+                
+                if alt < distances[v]:
+                    distances[v] = alt
+                    predecessors[v] = curr
+                    heapq.heappush(heap, (alt, v))
+                    
+        if distances[destino] == float("inf"):
+            return [], float("inf")
+                    
+        caminho = []
+        curr = destino
+        
+        while curr is not None:
+            caminho.append(curr)
+            curr = predecessors[curr]
+            
+        caminho.reverse()
+        
+        return caminho, distances[destino]
+    
+    
+    def artists_components(self, library):
+        track_to_artist = {}
+        
+        for _, track in library.items():
+            if track.artist not in track_to_artist:
+                track_to_artist[track.artist] = []
+                
+        for origem, saidas in self._saidas.items():
+            artist_origem = library[origem].artist
+            
+            for destino in saidas:
+                artist_destino = library[destino].artist
+                
+                if artist_origem != artist_destino:
+                    if artist_destino not in track_to_artist[artist_origem]:
+                        track_to_artist[artist_origem].append(artist_destino)
+                    if artist_origem not in track_to_artist[artist_destino]:
+                        track_to_artist[artist_destino].append(artist_origem)
+                        
+            
+        visited = {}
+        components = []
+        
+        for artist in track_to_artist:
+            if artist not in visited:
+                group = []
+                stack = [artist]
+                visited[artist] = True
+                
+                while stack:
+                    curr = stack.pop()
+                    group.append(curr)
+                    
+                    for vizinho in track_to_artist[curr]:
+                        if vizinho not in visited:
+                            visited[vizinho] = True
+                            stack.append(vizinho)
+                         
+                group.sort()   
+                components.append(group)
+                
+        return components

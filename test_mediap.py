@@ -275,7 +275,6 @@ class TesteArvore(unittest.TestCase):
         self.assertEqual(len(tree1), 1)
         self.assertEqual(len(tree2), 0)
         
-        tree2.insert(self.track0)
         self.assertEqual(tree1._root.key, ("loser", 0))
         
         tree1.insert(self.track1)
@@ -309,7 +308,34 @@ class TesteArvore(unittest.TestCase):
         self.assertEqual(tree1._root.key, ('praga', 2))
 
 class TesteGrafo(unittest.TestCase):
+    def setUp(self):
+        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat())
+        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat())
+        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat())
+        self.track4 = Track(4, "Stop the Wedding!", "ASHE", 209, 5, datetime.now().isoformat())
+        self.track5 = Track(5, "Taste", "Sabrina Carpenter", 186, 4, datetime.now().isoformat())
+        self.track6 = Track(6, "Cor", "ANAVITÓRIA", 351, 5, datetime.now().isoformat())
+        self.track7 = Track(7, "Maggots for Brains", "Olivia Rodrigo", 283, 5, datetime.now().isoformat())
+        self.track8 = Track(8, "Expectations", "Chappel Roan", 224, 5, datetime.now().isoformat())
+
+        self.player = MediaPlayer()
+        
+        self.player.library = {
+            1: self.track1,
+            2: self.track2,
+            3: self.track3,
+            4: self.track4,
+            5: self.track5,
+            6: self.track6,
+            7: self.track7,
+            8: self.track8
+        }
+        
+        self.player.new_playlist("Playlist do Teste de Grafo")
+            
     def test_graph(self):
+        print("\nTestes para Grafo")
+        
         grafo = TransitionGraph()
     
         grafo.add_transition(1, 3)
@@ -328,10 +354,52 @@ class TesteGrafo(unittest.TestCase):
         grafo.add_transition(3, 6)
         self.assertEqual(grafo.dfs(1), [1, 3, 6, 2, 5, 4])
         
+        grafo.add_transition(6, 7)
+        grafo.add_transition(2, 7)
         
-    
-   
-    
+        self.assertEqual(grafo.shortest_path(1, 7), ([1, 2, 7], 2))
+        
+        grafo.add_transition(2, 7)
+        self.assertEqual(grafo.shortest_path(1, 7), ([1, 2, 7], 1.5))
+        
+        grafo.ensure_vertex(8)
+        self.assertEqual(grafo.shortest_path(1, 8), ([], float("inf")))
+        self.assertEqual(grafo.artists_components(self.player.library), [["ANAVITÓRIA", "ASHE", "Billie Eilish", "Olivia Rodrigo", "Sabrina Carpenter", "Tim Bernardes"], ["Chappel Roan"]])
+        
+        for i in range(1, 8): self.player.playlist_add(i)
+        
+        self.player.play()
+        self.assertEqual(self.player.graph.neighbors(1), [])
+        
+        self.player.next()
+        self.assertEqual(self.player.graph.neighbors(1), [(2, 1)])
+        
+        self.player.enqueue(7)
+        self.player.prev()
+        self.player.next()
+        self.player.graph_seed()
+        self.assertEqual(self.player.graph.neighbors(1), [(2, 2), (7, 1)])
+        
+    def test_save_load_graph(self):
+        self.player.new_playlist("Playlist Teste")
+        self.player.playlist_add(1)
+        self.player.playlist_add(2)
+        self.player.playlist_add(3)
+        self.player.graph_seed()
+        self.player.play()
+        self.player.next()
+        
+        self.assertNotIn(1, self.player.graph._saidas[2])
+        self.assertEqual(self.player.graph._saidas[1][2].weight, 2)
+                
+        self.player.save("teste_save_and_load.json")
+                
+        self.player.playlist = None
+                
+        self.player.load("teste_save_and_load.json")
+                
+        self.assertNotIn(1, self.player.graph._saidas[2])
+        self.assertEqual(self.player.graph._saidas[1][2].weight, 2)
         
 if __name__ == '__main__':
     unittest.main()

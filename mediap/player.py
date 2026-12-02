@@ -266,6 +266,10 @@ class MediaPlayer:
         print(f"Grafo foi semeado com {len(tracks_ids) - 1} transições.")
         
     def graph_show(self, track_id):
+        if track_id not in self.library:
+            print("O id informado não pertence a nenhuma das faixas da biblioteca.")
+            return
+            
         saidas = self.graph.neighbors(track_id)
         
         if not saidas:
@@ -348,13 +352,21 @@ class MediaPlayer:
         
         history_data = [{'track_id': item['track'].id, 'timestamp': item['timestamp']} for item in self.history]
         
+        graph_data = []
+        
+        for origem_id, saidas in self.graph._saidas.items():
+            for destino_id, saida_edge in saidas.items():
+                graph_data.append({"origem_id": origem_id, "destino_id": destino_id, "peso": saida_edge.weight})
+        
+        
         data = {
             'library': library_data,
             'playlist_name': self.playlist.name if self.playlist else None,
             'playlist_tracks': playlist_ids,
             'cursor_track_id': cursor_track_id,
             'up_next_tracks': up_next_ids,
-            'history': history_data
+            'history': history_data,
+            'graph': graph_data
         }
         
         try:
@@ -397,6 +409,18 @@ class MediaPlayer:
             self.history.clear()
             for item in data["history"]:
                 self.history.append({"track": self.library[item["track_id"]], "timestamp": item["timestamp"] })
+                
+            self.graph = TransitionGraph()
+            for item in data["graph"]:
+                origem_id = item["origem_id"]
+                destino_id = item["destino_id"]
+                peso = item["peso"]
+                
+                self.graph.ensure_vertex(origem_id)
+                self.graph.ensure_vertex(destino_id)
+                
+                for _ in range(peso):
+                    self.graph.add_transition(origem_id, destino_id)
                     
             print(f"Estado obtido com sucesso em {filepath}")
         except FileNotFoundError:

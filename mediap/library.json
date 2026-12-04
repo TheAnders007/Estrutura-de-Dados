@@ -88,5 +88,104 @@
     "rating": 4,
     "data_adicao": "2025-02-28",
     "genero": "MPB"
+  },
+  {
+    "id": 11,
+    "title": "The Dead Dance",
+    "artist": "Lady Gaga",
+    "duration": 287,
+    "rating": 2,
+    "data_adicao": "2025-03-01",
+    "genero": "Pop"
+  },
+  {
+    "id": 12,
+    "title": "Anjo",
+    "artist": "Marina Sena",
+    "duration": 227,
+    "rating": 5,
+    "data_adicao": "2025-03-03",
+    "genero": "MPB"
+  },
+  {
+    "id": 13,
+    "title": "Go Go Juice",
+    "artist": "Sabrina Carpenter",
+    "duration": 193,
+    "rating": 5,
+    "data_adicao": "2025-03-05",
+    "genero": "Country-Pop"
+  },
+  {
+    "id": 14,
+    "title": "Nada Mais",
+    "artist": "Gal Costa",
+    "duration": 253,
+    "rating": 5,
+    "data_adicao": "2025-03-07",
+    "genero": "MPB"
+  },
+  {
+    "id": 15,
+    "title": "Swing Lynn",
+    "artist": "Harmless",
+    "duration": 321,
+    "rating": 4,
+    "data_adicao": "2025-03-08",
+    "genero": "Indie Rock"
+  },
+  {
+    "id": 16,
+    "title": "Hit The Road Jack",
+    "artist": "Ray Charles",
+    "duration": 120,
+    "rating": 5,
+    "data_adicao": "2025-03-16",
+    "genero": "R&B"
+  },
+  {
+    "id": 17,
+    "title": "Friends",
+    "artist": "Chase Atlantic",
+    "duration": 230,
+    "rating": 3,
+    "data_adicao": "2025-03-20",
+    "genero": "Alt-Pop"
+  },
+  {
+    "id": 18,
+    "title": "Psiu",
+    "artist": "Liniker",
+    "duration": 295,
+    "rating": 4,
+    "data_adicao": "2025-03-23",
+    "genero": "MPB"
+  },
+  {
+    "id": 19,
+    "title": "Just the Way You Are",
+    "artist": "Bruno Mars",
+    "duration": 220,
+    "rating": 2,
+    "data_adicao": "2025-03-30",
+    "genero": "Pop"
+  },
+  {
+    "id": 20,
+    "title": "Like Him",
+    "artist": "Tyler, The Creator",
+    "duration": 278,
+    "rating": 4,
+    "data_adicao": "2025-04-02",
+    "genero": "R&B"
+  },
+  {
+    "id": 21,
+    "title": "Dog Days Are Over",
+    "artist": "Florence and the Machine",
+    "duration": 253,
+    "rating": 5,
+    "data_adicao": "2025-06-06",
+    "genero": "Indie Pop"
   }
 ]

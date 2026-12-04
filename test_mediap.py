@@ -11,22 +11,21 @@ class TestePlaylist(unittest.TestCase):
     def setUp(self):
         self.player = MediaPlayer()
         
-        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat())
-        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat())
-        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat())
+        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat(), "Pop")
+        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat(), "Samba")
+        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat(), "Pop")
         
         self.player.library = {1: self.track1, 2: self.track2, 3: self.track3}
         
     def test_track(self):
         print("\nTestes para Track")
-        track1_copia = Track.de_dicionario({"id": 1, "title": "My Way", "artist": "Olivia Rodrigo", "duration": 221, "rating": 5, "data_adicao": self.track1.data_adicao})
+        track1_copia = Track.de_dicionario({"id": 1, "title": "My Way", "artist": "Olivia Rodrigo", "duration": 221, "rating": 5, "data_adicao": self.track1.data_adicao, "genero": "Pop"})
         
         self.assertEqual(self.track1.id, track1_copia.id)
-        self.assertEqual(track1_copia.para_dicionario(), {"id": 1, "title": "My Way", "artist": "Olivia Rodrigo", "duration": 221, "rating": 5, "data_adicao": self.track1.data_adicao} )
+        self.assertEqual(track1_copia.para_dicionario(), {"id": 1, "title": "My Way", "artist": "Olivia Rodrigo", "duration": 221, "rating": 5, "data_adicao": self.track1.data_adicao, "genero": "Pop"} )
         
         with self.assertRaises(ValueError):
-            Track(id = 4, title = "Runnin Wild", artist = "Airboune", duration = 239, rating = 6, data_adicao = datetime.now().isoformat()
-            )
+            Track(id = 4, title = "Runnin Wild", artist = "Airboune", duration = 239, rating = 6, data_adicao = datetime.now().isoformat(), genero = "Rock")
         
     def test_doubly_linked_list_methods(self):
         print("\nTestes para os métodos da lista duplamente encadeada")   
@@ -158,7 +157,7 @@ class TestePlaylist(unittest.TestCase):
         self.player.show_history()
         
         for i in range(0, 25):
-            track = Track(i + 1, f"Faixa {i + 1}", f"Artista {i + 1}", 120, 4, datetime.now().isoformat())
+            track = Track(i + 1, f"Faixa {i + 1}", f"Artista {i + 1}", 120, 4, datetime.now().isoformat(), "Pop")
             self.player.library[track.id] = track
             self.player.playlist_add(track.id)
             
@@ -259,11 +258,11 @@ class TestePlaylist(unittest.TestCase):
         
 class TesteArvore(unittest.TestCase):
     def setUp(self):
-        self.track0 = Track(0, "Loser", "Tame Impala", 248, 3, datetime.now().isoformat())
-        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat())
-        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat())
-        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat())
-        self.track4 = Track(4, "Stop the Wedding!", "ASHE", 209, 5, datetime.now().isoformat())
+        self.track0 = Track(0, "Loser", "Tame Impala", 248, 3, datetime.now().isoformat(), "Rock")
+        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat(), "Pop")
+        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat(), "Samba")
+        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat(), "Pop")
+        self.track4 = Track(4, "Stop the Wedding!", "ASHE", 209, 5, datetime.now().isoformat(), "Indie Pop")
         
     def test_tree(self):
         print("\nTestes para Árvore")
@@ -309,14 +308,14 @@ class TesteArvore(unittest.TestCase):
 
 class TesteGrafo(unittest.TestCase):
     def setUp(self):
-        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat())
-        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat())
-        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat())
-        self.track4 = Track(4, "Stop the Wedding!", "ASHE", 209, 5, datetime.now().isoformat())
-        self.track5 = Track(5, "Taste", "Sabrina Carpenter", 186, 4, datetime.now().isoformat())
-        self.track6 = Track(6, "Cor", "ANAVITÓRIA", 351, 5, datetime.now().isoformat())
-        self.track7 = Track(7, "Maggots for Brains", "Olivia Rodrigo", 283, 5, datetime.now().isoformat())
-        self.track8 = Track(8, "Expectations", "Chappel Roan", 224, 5, datetime.now().isoformat())
+        self.track1 = Track(1, "My Way", "Olivia Rodrigo", 221, 5, datetime.now().isoformat(), "Pop")
+        self.track2 = Track(2, "Praga", "Tim Bernardes", 201, 2, datetime.now().isoformat(), "Samba")
+        self.track3 = Track(3, "Blue", "Billie Eilish", 343, 4, datetime.now().isoformat(), "Pop")
+        self.track4 = Track(4, "Stop the Wedding!", "ASHE", 209, 5, datetime.now().isoformat(), "Indie Pop")
+        self.track5 = Track(5, "Taste", "Sabrina Carpenter", 186, 4, datetime.now().isoformat(), "Pop")
+        self.track6 = Track(6, "Cor", "ANAVITÓRIA", 351, 5, datetime.now().isoformat(), "MPB")
+        self.track7 = Track(7, "Maggots for Brains", "Olivia Rodrigo", 283, 5, datetime.now().isoformat(), "Pop")
+        self.track8 = Track(8, "Expectations", "Chappel Roan", 224, 5, datetime.now().isoformat(), "Indie Rock")
 
         self.player = MediaPlayer()
         
@@ -364,7 +363,7 @@ class TesteGrafo(unittest.TestCase):
         
         grafo.ensure_vertex(8)
         self.assertEqual(grafo.shortest_path(1, 8), ([], float("inf")))
-        self.assertEqual(grafo.artists_components(self.player.library), [["ANAVITÓRIA", "ASHE", "Billie Eilish", "Olivia Rodrigo", "Sabrina Carpenter", "Tim Bernardes"], ["Chappel Roan"]])
+        self.assertEqual(grafo.artist_components(self.player.library), [["ANAVITÓRIA", "ASHE", "Billie Eilish", "Olivia Rodrigo", "Sabrina Carpenter", "Tim Bernardes"], ["Chappel Roan"]])
         
         for i in range(1, 8): self.player.playlist_add(i)
         

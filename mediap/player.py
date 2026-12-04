@@ -6,6 +6,7 @@ from .doubly_linked_list import DoublyLinkedList
 from collections import deque
 from queue import PriorityQueue
 from .bst import TrackBST
+from .graph import Edge
 from .graph import TransitionGraph
 
 def convert_track_duration(duration: int):
@@ -324,7 +325,7 @@ class MediaPlayer:
         if not self.library:
             print("Não é possível gerar cenas pois a biblioteca de faixas está vazia.")
             
-        artist_components = self.graph.artists_components(self.library)
+        artist_components = self.graph.artist_components(self.library)
         
         for i, group in enumerate(artist_components, start=1):
             print(f"{i}. ", end="")
@@ -416,11 +417,10 @@ class MediaPlayer:
                 destino_id = item["destino_id"]
                 peso = item["peso"]
                 
-                self.graph.ensure_vertex(origem_id)
-                self.graph.ensure_vertex(destino_id)
+                origemVertex = self.graph.ensure_vertex(origem_id)
+                destinoVertex = self.graph.ensure_vertex(destino_id)
                 
-                for _ in range(peso):
-                    self.graph.add_transition(origem_id, destino_id)
+                self.graph._saidas[origem_id][destino_id] = Edge(origemVertex, destinoVertex, peso)
                     
             print(f"Estado obtido com sucesso em {filepath}")
         except FileNotFoundError:

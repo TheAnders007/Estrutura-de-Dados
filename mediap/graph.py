@@ -104,9 +104,6 @@ class TransitionGraph:
         return ordem
     
     def dfs(self, origem):
-        if origem not in self._saidas:
-            return []
-        
         visited = {}
         ordem = []
         self.dfs_visit(origem, visited, ordem)
@@ -172,7 +169,7 @@ class TransitionGraph:
         return caminho, distances[destino]
     
     
-    def artists_components(self, library):
+    def artist_components(self, library):
         track_to_artist = {}
         
         for _, track in library.items():

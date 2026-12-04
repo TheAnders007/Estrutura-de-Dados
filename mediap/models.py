@@ -1,13 +1,14 @@
 from datetime import datetime
 
 class Track:
-    def __init__(self, id: int, title: str, artist: str, duration: int, rating: int, data_adicao: str | datetime):
+    def __init__(self, id: int, title: str, artist: str, duration: int, rating: int, data_adicao: str | datetime, genero: str):
         self.id = id
         self.title = title
         self.artist = artist
         self.duration = duration
         self.rating = rating
         self.data_adicao = data_adicao
+        self.genero = genero
         
     @property
     def id(self):
@@ -60,9 +61,17 @@ class Track:
     def data_adicao(self, data_adicao):
         self._data_adicao = data_adicao
         
+    @property
+    def genero(self):
+        return self._genero
+        
+    @genero.setter
+    def genero(self, genero):
+        self._genero = genero
+        
     # modela um objeto Track para um dicionário
     def para_dicionario(self):
-        return {"id": self.id, "title": self.title, "artist": self.artist, "duration": self.duration, "rating": self.rating, "data_adicao": self.data_adicao}
+        return {"id": self.id, "title": self.title, "artist": self.artist, "duration": self.duration, "rating": self.rating, "data_adicao": self.data_adicao, "genero": self.genero}
     
     # modela um dicionário para um objeto Track
     @classmethod
@@ -73,5 +82,6 @@ class Track:
             artist = dados['artist'],
             duration = dados['duration'],
             rating = dados['rating'],
-            data_adicao = dados['data_adicao']
+            data_adicao = dados['data_adicao'],
+            genero = dados['genero']
         )

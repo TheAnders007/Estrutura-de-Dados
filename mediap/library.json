@@ -5,7 +5,8 @@
     "artist": "ANAVITÓRIA",
     "duration": 188,
     "rating": 5,
-    "data_adicao": "2025-02-10"
+    "data_adicao": "2025-02-10",
+    "genero": "MPB"
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "artist": "Tim Bernardes",
     "duration": 259,
     "rating": 5,
-    "data_adicao": "2025-02-12"
+    "data_adicao": "2025-02-12",
+    "genero": "MPB"
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "artist": "Olivia Rodrigo",
     "duration": 225,
     "rating": 4,
-    "data_adicao": "2025-02-14"
+    "data_adicao": "2025-02-14",
+    "genero": "Pop"
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "artist": "Liniker",
     "duration": 444,
     "rating": 5,
-    "data_adicao": "2025-02-16"
+    "data_adicao": "2025-02-16",
+    "genero": "Jazz"
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "artist": "Olivia Rodrigo",
     "duration": 190,
     "rating": 4,
-    "data_adicao": "2025-02-18"
+    "data_adicao": "2025-02-18",
+    "genero": "Pop"
   },
   {
     "id": 6,
@@ -45,7 +50,8 @@
     "artist": "Bruno Mars",
     "duration": 201,
     "rating": 4,
-    "data_adicao": "2025-02-20"
+    "data_adicao": "2025-02-20",
+    "genero": "R&B"
   },
   {
     "id": 7,
@@ -53,7 +59,8 @@
     "artist": "ANAVITÓRIA",
     "duration": 287,
     "rating": 3,
-    "data_adicao": "2025-02-22"
+    "data_adicao": "2025-02-22",
+    "genero": "MPB"
   },
   {
     "id": 8,
@@ -61,7 +68,8 @@
     "artist": "Tim Bernardes",
     "duration": 330,
     "rating": 5,
-    "data_adicao": "2025-02-24"
+    "data_adicao": "2025-02-24",
+    "genero": "MPB"
   },
   {
     "id": 9,
@@ -69,7 +77,8 @@
     "artist": "Bruno Mars",
     "duration": 245,
     "rating": 3,
-    "data_adicao": "2025-02-26"
+    "data_adicao": "2025-02-26",
+    "genero": "Funk-Pop"
   },
   {
     "id": 10,
@@ -77,6 +86,7 @@
     "artist": "Liniker",
     "duration": 219,
     "rating": 4,
-    "data_adicao": "2025-02-28"
+    "data_adicao": "2025-02-28",
+    "genero": "MPB"
   }
 ]
